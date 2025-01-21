@@ -1,21 +1,23 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using ShopReports.Models;
 
-[Table("location_city")]
-public class City
+namespace ShopReports.Models
 {
-    [Key]
-    [Column("city_id")]
-    public int Id { get; set; }
+    [Table("location_city")]
+    public class City
+    {
+        [Key]
+        [Column("city_id")]
+        public int Id { get; set; }
 
-    [Required]
-    [Column("city")]
-    public string Name { get; set; }
+        [Required]
+        [Column("city")]
+        public string Name { get; set; }
 
-    [Required]
-    [Column("country")]
-    public string Country { get; set; }
+        [Required]
+        [Column("country")]
+        public string Country { get; set; }
 
-    public virtual IList<Location> Locations { get; set; }
+        public virtual IList<Location> Locations { get; set; }
+    }
 }
