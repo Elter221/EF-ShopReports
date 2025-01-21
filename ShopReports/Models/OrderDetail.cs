@@ -3,18 +3,33 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ShopReports.Models;
 
+[Table("customer_order_details")]
 public class OrderDetail
 {
+    [Key]
+    [Column("customer_order_detail_id")]
     public int Id { get; set; }
 
+    [Required]
+    [Column("customer_order_id")]
+    [ForeignKey("Order")]
     public int OrderId { get; set; }
 
+    [Required]
+    [Column("product_id")]
+    [ForeignKey("Product")]
     public int ProductId { get; set; }
 
+    [Required]
+    [Column("price")]
     public decimal Price { get; set; }
 
+    [Required]
+    [Column("price_with_discount")]
     public double PriceWithDiscount { get; set; }
 
+    [Required]
+    [Column("product_amount")]
     public int ProductAmount { get; set; }
 
     public Order Order { get; set; }

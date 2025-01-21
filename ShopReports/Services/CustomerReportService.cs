@@ -7,6 +7,7 @@ namespace ShopReports.Services;
 public class CustomerReportService : IDisposable
 {
     private readonly ShopContext shopContext;
+    private bool disposed = false;
 
     public CustomerReportService(ShopContext shopContext)
     {
@@ -15,17 +16,37 @@ public class CustomerReportService : IDisposable
 
     public CustomerSalesRevenueReport GetCustomerSalesRevenueReport()
     {
-        // TODO Implement the service method.
-        throw new NotImplementedException();
+        var productRep = this.shopContext.OrderDetails
+            .GroupBy(c => c.Order.CustomerId)
+            .Where(k => k.Key != null)
+            .Select(x => new CustomerSalesRevenueReportLine
+            {
+                CustomerId = (int)x.First().Order.CustomerId!,
+                PersonFirstName = x.First().Order.Customer!.Person.FirstName,
+                PersonLastName = x.First().Order.Customer!.Person.LastName,
+                SalesRevenue = x.Sum(order => order.PriceWithDiscount),
+            })
+            .OrderByDescending(y => y.SalesRevenue);
+
+        return new CustomerSalesRevenueReport(productRep.ToList(), DateTime.Now);
     }
 
     public void Dispose()
     {
-        throw new NotImplementedException();
+        this.Dispose(true);
+        GC.SuppressFinalize(this);
     }
 
     protected virtual void Dispose(bool disposing)
     {
-        throw new NotImplementedException();
+        if (!this.disposed)
+        {
+            if (disposing)
+            {
+                this.shopContext.Dispose();
+            }
+
+            this.disposed = true;
+        }
     }
 }
